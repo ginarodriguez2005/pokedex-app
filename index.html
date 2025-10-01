@@ -1,0 +1,86 @@
+<!doctype html> 
+<html lang="es"> 
+    <head> 
+        <meta charset="utf-8" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+        <title>Pokédex - Vanilla JS</title> <link rel="stylesheet" href="styles.css" /> 
+    </head> 
+    <body> 
+        <header class="site-header"> 
+            <h1>Pokédex</h1> 
+            <!-- Botón de modo oscuro/claro -->
+            <button id="themeToggle" class="btn-secondary" aria-pressed="false">🌙</button>
+           <!-- Buscador -->
+            <div class="search-row"> 
+                <div class="search-input-wrap">
+                    <!-- Input de búsqueda -->
+                    <input id="searchInput" type="search" placeholder="Buscar Pokémon..." aria-label="Buscar Pokémon" autocomplete="off" />
+                    <!-- Lista desplegable de sugerencias -->
+                    <ul id="suggestions" class="suggestions" role="listbox" aria-label="Sugerencias de búsqueda"></ul>
+                </div>
+                <!-- Botones -->
+                <button id="searchBtn" class="btn-primary">Buscar</button>
+                <button id="clearCacheBtn" class="btn-secondary">Borrar caché</button>
+            </div> 
+            <!-- Información adicional sobre la búsqueda -->
+            <div class="search-info"> 
+                <small>La app guarda respuestas en cache por 10 minutos usando LocalStorage.</small> 
+                <div id="listStatus" class="list-status">Lista actualizada</div> 
+            </div> 
+        </header> 
+        <main class="container"> 
+            <!-- Contenido principal -->
+            <section class="content"> 
+                <!-- Mensajes de estado -->
+                <div id="message" class="message" role="status" aria-live="polite"></div> 
+                <!-- Ficha Pokémon --> 
+                 <article id="pokemonCard" class="pokemon-card hidden" aria-live="polite"> 
+                    <div class="card-header"> 
+                        <h2 id="pName"></h2> 
+                        <button id="favBtn" aria-pressed="false">☆ Favorito</button> 
+                    </div> 
+                    <div class="card-body"> 
+                        <img id="pImage" alt="Imagen del Pokémon" /> 
+                        <div class="info"> 
+                            <ul id="pTypes" class="chips"></ul> 
+                            <dl class="details"> 
+                                <div><dt>Número</dt><dd id="pId"></dd></div> 
+                                <div><dt>Altura</dt><dd id="pHeight"></dd></div> 
+                                <div><dt>Peso</dt><dd id="pWeight"></dd></div>
+                                <div><dt>Habilidades</dt><dd id="pAbilities"></dd></div> 
+                            </dl> 
+                        </div> 
+                    </div> 
+                </article> 
+                <!-- Título y paginación superior --> 
+                <div class="list-top"> 
+                    <h2 class="list-title">Todos los Pokémon</h2> 
+                    <div id="paginationTop" class="pagination-container"></div> 
+                </div> 
+                <!-- Grid de tarjetas --> 
+                 <section class="list-section"> 
+                    <div id="cardsGrid" class="cards-grid" aria-live="polite"></div> 
+                </section> 
+                <!-- Paginación inferior -->
+                 <div id="paginationBottom" class="pagination-container bottom"></div> 
+                </section> 
+                <aside class="side" aria-label="Panel lateral"> 
+                    <!-- Favoritos -->
+                    <section class="panel" id="favSection"> 
+                        <h3>Favoritos</h3> 
+                        <ul id="favList" class="list"></ul> 
+                    </section> 
+                    <!-- Últimas búsquedas -->
+                    <section class="panel" id="recentSection"> 
+                        <h3>Últimas búsquedas</h3> 
+                        <ul id="recentList" class="list"></ul> 
+                    </section> 
+                </aside> 
+            </section> 
+        </main> 
+        <footer class="site-footer"> 
+            <small>Hecho usando la PokéAPI — Proyecto de práctica</small> 
+        </footer> 
+        <script src="app.js" defer></script> 
+    </body> 
+</html>
